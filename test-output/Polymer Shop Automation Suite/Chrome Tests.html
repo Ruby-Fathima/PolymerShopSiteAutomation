@@ -1,0 +1,322 @@
+<html>
+<head>
+<title>TestNG:  Chrome Tests</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>Chrome Tests</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>36/1/0</td>
+</tr><tr>
+<td>Started on:</td><td>Tue Oct 07 21:49:10 IST 2025</td>
+</tr>
+<tr><td>Total time:</td><td>127 seconds (127395 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.polymershop.tests.CartPageTests.verifyCartEmptyText()'><b>verifyCartEmptyText</b><br>Test class: com.polymershop.tests.CartPageTests<br>Test method: Verify empty cart message</td>
+<td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of [[org.openqa.selenium.remote.ShadowRoot@bcef3f2f] -&gt; css selector: div &gt; div:nth-child(1) &gt; p] (tried for 20 second(s) with 500 milliseconds interval)
+Build info: version: &apos;4.23.0&apos;, revision: &apos;4df0a231af&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.8&apos;
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 140.3.1, moz:accessibilityChecks: false, moz:buildID: 20250922173505, moz:debuggerAddress: 127.0.0.1:17142, moz:geckodriverVersion: 0.36.0, moz:headless: false, moz:platformVersion: 10.0, moz:processID: 28504, moz:profile: C:\Users\rubyamzn\AppData\L..., moz:shutdownTimeout: 60000, moz:webdriverClick: true, moz:windowless: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://127.0.0.1:17142/devtoo..., se:cdpVersion: 85.0, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10....}
+Session ID: de163a6d-14a6-466f-8e63-794a45effed4
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.polymershop.pages.BasePage.getText(BasePage.java:57)
+	at com.polymershop.pages.CartPage.getEmptyCartMessage(CartPage.java:115)
+	at com.polymershop.tests.CartPageTests.verifyCartEmptyText(CartPageTests.java:43)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 15 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace479057845", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace479057845'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of [[org.openqa.selenium.remote.ShadowRoot@bcef3f2f] -&gt; css selector: div &gt; div:nth-child(1) &gt; p] (tried for 20 second(s) with 500 milliseconds interval)
+Build info: version: &apos;4.23.0&apos;, revision: &apos;4df0a231af&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.8&apos;
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 140.3.1, moz:accessibilityChecks: false, moz:buildID: 20250922173505, moz:debuggerAddress: 127.0.0.1:17142, moz:geckodriverVersion: 0.36.0, moz:headless: false, moz:platformVersion: 10.0, moz:processID: 28504, moz:profile: C:\Users\rubyamzn\AppData\L..., moz:shutdownTimeout: 60000, moz:webdriverClick: true, moz:windowless: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://127.0.0.1:17142/devtoo..., se:cdpVersion: 85.0, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10....}
+Session ID: de163a6d-14a6-466f-8e63-794a45effed4
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.polymershop.pages.BasePage.getText(BasePage.java:57)
+	at com.polymershop.pages.CartPage.getEmptyCartMessage(CartPage.java:115)
+	at com.polymershop.tests.CartPageTests.verifyCartEmptyText(CartPageTests.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner$SuiteWorker.run(SuiteRunner.java:463)
+	at org.testng.internal.thread.ThreadUtil.lambda$execute$0(ThreadUtil.java:64)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</pre></div></td>
+<td>23</td>
+<td>com.polymershop.tests.CartPageTests@5a3bc7ed</td></tr>
+</table><p>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.polymershop.tests.CartPageTests.checkProductPrice()'><b>checkProductPrice</b><br>Test class: com.polymershop.tests.CartPageTests<br>Test method: Verify product price</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CartPageTests@5a3bc7ed</td></tr>
+<tr>
+<td title='com.polymershop.tests.CartPageTests.checkProductDetailsVisible()'><b>checkProductDetailsVisible</b><br>Test class: com.polymershop.tests.CartPageTests<br>Test method: Verify product details visibility in cart</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CartPageTests@5a3bc7ed</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductListingPageTests.navigateToProductDetailPageByTitle()'><b>navigateToProductDetailPageByTitle</b><br>Test class: com.polymershop.tests.ProductListingPageTests<br>Test method: Verify navigation to product detail page by title</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.ProductListingPageTests@7daa0fbd</td></tr>
+<tr>
+<td title='com.polymershop.tests.CheckoutPageTests.verifyCheckoutPageLoaded()'><b>verifyCheckoutPageLoaded</b><br>Test class: com.polymershop.tests.CheckoutPageTests<br>Test method: Verify checkout page loads correctly</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CheckoutPageTests@181e731e</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.displayCategory()'><b>displayCategory</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: verify the product categories are displayed </td>
+<td></td>
+<td>0</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductListingPageTests.verifyProductTitle()'><b>verifyProductTitle</b><br>Test class: com.polymershop.tests.ProductListingPageTests<br>Test method: Verify product title<br>Parameters: Men's OuterWear, Men's Tech Shell Full-Zip, $50.20, M</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.ProductListingPageTests@7daa0fbd</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.verifyAddToCartButton()'><b>verifyAddToCartButton</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify add to cart functionality</td>
+<td></td>
+<td>2</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.verifyProductPriceinDetailPage()'><b>verifyProductPriceinDetailPage</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify product price<br>Parameters: Ladies Outerwear, Ladies Voyage Fleece Jacket, $48.00, M</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.checkProductDetailsVisible()'><b>checkProductDetailsVisible</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify product details are visible</td>
+<td></td>
+<td>2</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductListingPageTests.scrollIntoViewProduct()'><b>scrollIntoViewProduct</b><br>Test class: com.polymershop.tests.ProductListingPageTests<br>Test method: Verify scroll functionality</td>
+<td></td>
+<td>0</td>
+<td>com.polymershop.tests.ProductListingPageTests@7daa0fbd</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.testClickCartIcon()'><b>testClickCartIcon</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: verify Cart Icon works</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.CheckoutPageTests.verifyOrderSummary()'><b>verifyOrderSummary</b><br>Test class: com.polymershop.tests.CheckoutPageTests<br>Test method: Verify order summary</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CheckoutPageTests@181e731e</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.verifyImageVisible()'><b>verifyImageVisible</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify product image visibility</td>
+<td></td>
+<td>2</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.testCartIconDisplay()'><b>testCartIconDisplay</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: verify Cart Icon is displayed</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.testSelectQuantity()'><b>testSelectQuantity</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify quantity selection</td>
+<td></td>
+<td>2</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.CheckoutPageTests.verifyTotalPrice()'><b>verifyTotalPrice</b><br>Test class: com.polymershop.tests.CheckoutPageTests<br>Test method: Verify total price</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CheckoutPageTests@181e731e</td></tr>
+<tr>
+<td title='com.polymershop.tests.CartPageTests.checkCartTotalPrice()'><b>checkCartTotalPrice</b><br>Test class: com.polymershop.tests.CartPageTests<br>Test method: Verify cart total price</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CartPageTests@5a3bc7ed</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductListingPageTests.navigateToProductDetailPage()'><b>navigateToProductDetailPage</b><br>Test class: com.polymershop.tests.ProductListingPageTests<br>Test method: Verify navigation to product detail page by image</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.ProductListingPageTests@7daa0fbd</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductListingPageTests.verifyProductPrice()'><b>verifyProductPrice</b><br>Test class: com.polymershop.tests.ProductListingPageTests<br>Test method: Verify product price<br>Parameters: Men's OuterWear, Men's Tech Shell Full-Zip, $50.20, M</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.ProductListingPageTests@7daa0fbd</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.verifyNavigateToCheckoutModal()'><b>verifyNavigateToCheckoutModal</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify navigation to checkout from popup</td>
+<td></td>
+<td>2</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.testShopNowButton()'><b>testShopNowButton</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: Verify Shop Now works</td>
+<td></td>
+<td>0</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.checkProductDescription()'><b>checkProductDescription</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify product description</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.CheckoutPageTests.verifyCheckoutProcess()'><b>verifyCheckoutProcess</b><br>Test class: com.polymershop.tests.CheckoutPageTests<br>Parameters: Iqra.khan@example.com, 6789532106,  Oak Road, Chicago, IL, 60601, Iqra Khan, 6784839574839230, 678, Canada, May, 2025</td>
+<td></td>
+<td>5</td>
+<td>com.polymershop.tests.CheckoutPageTests@181e731e</td></tr>
+<tr>
+<td title='com.polymershop.tests.CartPageTests.clickCheckoutButton()'><b>clickCheckoutButton</b><br>Test class: com.polymershop.tests.CartPageTests<br>Test method: Verify checkout navigation</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CartPageTests@5a3bc7ed</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.verifyCloseModal()'><b>verifyCloseModal</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify navigation to cart page</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.displayMensTshirts()'><b>displayMensTshirts</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: Verify Men's T-shirts category displayed</td>
+<td></td>
+<td>0</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.testHomePageLoaded()'><b>testHomePageLoaded</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: Verify homepage loads correctly</td>
+<td></td>
+<td>0</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.CartPageTests.clickRemoveItem()'><b>clickRemoveItem</b><br>Test class: com.polymershop.tests.CartPageTests<br>Test method: Verify item removal</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CartPageTests@5a3bc7ed</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductListingPageTests.verifyAvailableItems()'><b>verifyAvailableItems</b><br>Test class: com.polymershop.tests.ProductListingPageTests<br>Test method: Verify available items count</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.ProductListingPageTests@7daa0fbd</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.testProductSize()'><b>testProductSize</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify size selection<br>Parameters: Men's T-Shirts, NY City Lights T-Shirt, $18.35, L</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.testCategoryImage()'><b>testCategoryImage</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: verify navigation by clicking category Image works</td>
+<td></td>
+<td>1</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.CartPageTests.changeQuantityInCartPage()'><b>changeQuantityInCartPage</b><br>Test class: com.polymershop.tests.CartPageTests<br>Test method: Verify quantity update in cart</td>
+<td></td>
+<td>3</td>
+<td>com.polymershop.tests.CartPageTests@5a3bc7ed</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.clickMensOuterwear()'><b>clickMensOuterwear</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: Verify Mens Outerwear navigation works</td>
+<td></td>
+<td>0</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.CheckoutPageTests.verifyOrderConfirmation()'><b>verifyOrderConfirmation</b><br>Test class: com.polymershop.tests.CheckoutPageTests<br>Test method: Verify order confirmation</td>
+<td></td>
+<td>6</td>
+<td>com.polymershop.tests.CheckoutPageTests@181e731e</td></tr>
+<tr>
+<td title='com.polymershop.tests.HomePageTests.testNavigateToHomePage()'><b>testNavigateToHomePage</b><br>Test class: com.polymershop.tests.HomePageTests<br>Test method: Verify navigation to homepage</td>
+<td></td>
+<td>2</td>
+<td>com.polymershop.tests.HomePageTests@432038ec</td></tr>
+<tr>
+<td title='com.polymershop.tests.ProductDetailsPageTests.verifyNavigateToCartModal()'><b>verifyNavigateToCartModal</b><br>Test class: com.polymershop.tests.ProductDetailsPageTests<br>Test method: Verify navigation to cart page</td>
+<td></td>
+<td>2</td>
+<td>com.polymershop.tests.ProductDetailsPageTests@42530531</td></tr>
+</table><p>
+</body>
+</html>

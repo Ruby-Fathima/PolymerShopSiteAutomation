@@ -24,7 +24,7 @@ public class DriverManager {
 	public static WebDriver getDriver() {
 		if (driver == null) {
 			String browser = ConfigReader.getBrowser();
-
+		
 			switch (browser.toLowerCase()) {
 
 			case "chrome":
@@ -38,11 +38,10 @@ public class DriverManager {
 			case "firefox":
 				WebDriverManager.firefoxdriver().setup();
 				FirefoxOptions firefoxOptions = new FirefoxOptions();
-				firefoxOptions.addArguments("--start--maximized");
+				firefoxOptions.addArguments("--start--minimized");
 				firefoxOptions.addArguments("--disable-notification");
 				firefoxOptions.addArguments("--disable-extensions");
-				
-				firefoxOptions.addPreference("dom.ipc.processCOunt", 1);
+
 				driver = new FirefoxDriver(firefoxOptions);
 				break;
 
@@ -57,8 +56,9 @@ public class DriverManager {
 			default:
 				throw new IllegalArgumentException("Unsupported browser: " + browser);
 			}
-			
-			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
+
+			driver.manage().timeouts()
+					.implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
 			driver.manage().window().maximize();
 			driver.manage().deleteAllCookies();
 		}

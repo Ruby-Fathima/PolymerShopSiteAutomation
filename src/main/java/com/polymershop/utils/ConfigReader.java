@@ -3,12 +3,11 @@ package com.polymershop.utils;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-
 public class ConfigReader {
-    private static Properties properties;
-    private static final String CONFIG_FILE = "src\\main\\resources\\config.properties";
+	private static Properties properties;
+	private static final String CONFIG_FILE = ".\\src\\main\\resources\\config.properties";
 
-    //block runs once when program starts to 
+	// block runs once when program starts to
 	static {
 		properties = new Properties();
 
@@ -21,22 +20,21 @@ public class ConfigReader {
 		}
 	}
 
-	//method to get any property from config properties
-   public static String getProperty(String key) {
-		String value=properties.getProperty(key);
-		
-		if(value==null) {
-		  throw new RuntimeException("Property not found: " + key);
+	// method to get any property from config properties
+	public static String getProperty(String key) {
+		String value = properties.getProperty(key);
+
+		if (value == null) {
+			throw new RuntimeException("Property not found: " + key);
 		}
 		return value;
-   }
-	
+	}
+
 	public static void main(String[] args) {
 		System.out.println(ConfigReader.getBrowser());
 	}
 
-   
-	//convenience methods
+	// convenience methods
 	public static String getUrl() {
 		return properties.getProperty("url");
 	}
@@ -52,6 +50,7 @@ public class ConfigReader {
 	public static String getExplicitWait() {
 		return properties.getProperty("explicit.wait");
 	}
+
 	public static String getScreenshotPath() {
 		return properties.getProperty("screenshot.path");
 	}

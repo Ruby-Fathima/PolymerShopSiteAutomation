@@ -7,12 +7,20 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import com.polymershop.utils.LoggerUtil;
+
 public class CartPage extends BasePage {
 
-	JavascriptExecutor js = (JavascriptExecutor) driver;
+	private JavascriptExecutor js;
+	private static final String SHOP_CART_SELECTOR = "iron-pages > shop-cart";
+	private static final String PRODUCT_LIST_SELECTOR = "div > div:nth-child(2) > div.list";
+	private static final String TOTAL_PRICE_SELECTOR = "div > div:nth-child(2) > div.checkout-box > span";
+	private static final String CHECKOUT_BUTTON_SELECTOR = "div > div:nth-child(2) > div.checkout-box > shop-button > a";
+	private static final String EMPTY_CART_TEXT_SELECTOR = "div > div:nth-child(1) > p";
 
 	public CartPage(WebDriver driver) {
 		super(driver);
+		this.js = (JavascriptExecutor) driver;
 	}
 
 	@FindBy(tagName = "shop-app")
@@ -20,142 +28,91 @@ public class CartPage extends BasePage {
 
 	// --- Helper Method ---
 
-	private SearchContext getPolymerShopShadowRoot() {
+	public SearchContext getPolymerShopShadowRoot() {
 		return shopAppHost.getShadowRoot();
 	}
 
-	public String productDetailsVisible() {
-		try {
-
-			WebElement shopcart = wait
-					.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector("iron-pages > shop-cart")));
-			SearchContext shadowRoot1 = shopcart.getShadowRoot();
-
-			WebElement productDetail = wait
-					.until(driver -> shadowRoot1.findElement(By.cssSelector("div > div:nth-child(2) > div.list")));
-			return getText(productDetail, "Product Details is visible");
-		}
-
-		catch (Exception e) {
-			System.err.println("Product Details is not visible " + e.getMessage());
-		}
-		return null;
+	public String productDetailsVisibleInCart() {
+		WebElement shopCart = wait
+				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_CART_SELECTOR)));
+		SearchContext cartRoot = shopCart.getShadowRoot();
+		WebElement productDetail = wait.until(driver -> cartRoot.findElement(By.cssSelector(PRODUCT_LIST_SELECTOR)));
+		return getText(productDetail, "Cart Product Details");
 	}
 
-	public void changeQuantity(int quantity) {
+	public void updateQuantity(int quantity) {
+		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
+		WebElement quantitySelect = (WebElement) js.executeScript("return document.querySelector(\"body > shop-app\")"
+				+ ".shadowRoot.querySelector(\"iron-pages > shop-cart\")"
+				+ ".shadowRoot.querySelector(\"div > div:nth-child(2) > div.list > shop-cart-item\")"
+				+ ".shadowRoot.querySelector(\"#quantitySelect\")");
 
-		try {
+		quantitySelect.click();
 
-			WebElement quantitySelect = (WebElement) js
-					.executeScript("return document.querySelector(\"body > shop-app\")"
-							+ ".shadowRoot.querySelector(\"iron-pages > shop-cart\")"
-							+ ".shadowRoot.querySelector(\"div > div:nth-child(2) > div.list > shop-cart-item\")"
-							+ ".shadowRoot.querySelector(\"#quantitySelect\")");
+		// WebElement option =
+		// quantitySelect.findElement(By.cssSelector("option[value='" + quantity +
+		// "']"));
+		// click(option, "Quantity " + quantity);
 
-			WebElement option = quantitySelect.findElement(By.cssSelector("option[value='" + quantity + "']"));
-			click(option, "quantity " + quantity);
-
-			click(option, "Number of product selected");
-			System.out.println("Set quantity to: " + quantity);
-
-		} catch (Exception e) {
-			System.err.println("Could not set quantity to " + quantity + ". " + e.getMessage());
-		}
+		selectByVisibleText(quantitySelect, String.valueOf(quantity), "quantity updated");
+		LoggerUtil.info("Updated quantity to: " + quantity);
 	}
 
-	public double productPrice() {
+	public String getProductQuantity() {
+		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
+		WebElement quantitySelect = (WebElement) js.executeScript("return document.querySelector(\"body > shop-app\")"
+				+ ".shadowRoot.querySelector(\"iron-pages > shop-cart\")"
+				+ ".shadowRoot.querySelector(\"div > div:nth-child(2) > div.list > shop-cart-item\")"
+				+ ".shadowRoot.querySelector(\"#quantitySelect\")");
 
-		try {
-			Thread.sleep(500);
-
-			WebElement price = (WebElement) js.executeScript("return document.querySelector(\"body > shop-app\")"
-					+ ".shadowRoot.querySelector(\"iron-pages > shop-cart\")"
-					+ ".shadowRoot.querySelector(\"div > div:nth-child(2) > div.list > shop-cart-item\")"
-					+ ".shadowRoot.querySelector(\"div > div.detail > div.price\") ");
-
-			String priceInString = getText(price, " Price of the Product");
-			String cleanPrice = priceInString.replaceAll("[^0-9.]", "");
-			Double.parseDouble(cleanPrice);
-
-		} catch (InterruptedException e) {
-			System.err.println("Error converting price from String to Double" + e.getMessage());
-			e.printStackTrace();
-		}
-		return 0.0;
+		return quantitySelect.getAttribute("value");
 	}
 
-	public double cartTotalPrice() {
+	public double getProductPrice() {
+		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
+		WebElement priceElement = (WebElement) js.executeScript("return document.querySelector(\"body > shop-app\")"
+				+ ".shadowRoot.querySelector(\"iron-pages > shop-cart\")"
+				+ ".shadowRoot.querySelector(\"div > div:nth-child(2) > div.list > shop-cart-item\")"
+				+ ".shadowRoot.querySelector(\"div > div.detail > div.price\")");
 
-		try {
-
-			WebElement shopcart = wait.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector("iron-pages > shop-cart")));
-			SearchContext shadowRoot1 = shopcart.getShadowRoot();
-
-			WebElement totalPrice = shadowRoot1
-					.findElement(By.cssSelector("div > div:nth-child(2) > div.checkout-box > span"));
-
-			String priceInString = getText(totalPrice, " Price of the Product");
-			String cleanPrice = priceInString.replaceAll("[^0-9.]", "");
-			Double.parseDouble(cleanPrice);
-
-		}
-
-		catch (Exception e) {
-			System.err.println("Error converting price from String to Double" + e.getMessage());
-			e.printStackTrace();
-		}
-		return 0.0;
+		String priceText = getText(priceElement, "Product Price");
+		return Double.parseDouble(priceText.replaceAll("[^0-9.]", ""));
 	}
 
-	public void checkoutButton() {
+	public double getCartTotal() {
+		WebElement shopCart = wait
+				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_CART_SELECTOR)));
+		SearchContext cartRoot = shopCart.getShadowRoot();
+		WebElement totalPrice = cartRoot.findElement(By.cssSelector(TOTAL_PRICE_SELECTOR));
 
-		try {
-			WebElement shopcart = wait
-					.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector("iron-pages > shop-cart")));
-			SearchContext shadowRoot1 = shopcart.getShadowRoot();
-
-			WebElement checkout = shadowRoot1
-					.findElement(By.cssSelector("div > div:nth-child(2) > div.checkout-box > shop-button > a"));
-
-			click(checkout, "Navigate to checkout page");
-		}
-
-		catch (Exception e) {
-			e.printStackTrace();
-		}
+		String priceText = getText(totalPrice, "Cart Total");
+		return Double.parseDouble(priceText.replaceAll("[^0-9.]", ""));
 	}
 
-	public void removeItem() {
-
-		try {
-			Thread.sleep(500);
-
-			WebElement itemRemove = (WebElement) js.executeScript("return document.querySelector(\"body > shop-app\")"
-					+ ".shadowRoot.querySelector(\"iron-pages > shop-cart\")"
-					+ ".shadowRoot.querySelector(\"div > div:nth-child(2) > div.list > shop-cart-item\")"
-					+ ".shadowRoot.querySelector(\"div > div.detail > paper-icon-button\")"
-					+ ".shadowRoot.querySelector(\"#icon\")");
-
-			click(itemRemove, "Product is removed");
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+	public void proceedToCheckout() {
+		WebElement shopCart = wait
+				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_CART_SELECTOR)));
+		SearchContext cartRoot = shopCart.getShadowRoot();
+		WebElement checkout = cartRoot.findElement(By.cssSelector(CHECKOUT_BUTTON_SELECTOR));
+		click(checkout, "Checkout Button");
 	}
 
-	public String cartEmptyText() {
-
-		try {
-			WebElement shopcart = wait
-					.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector("iron-pages > shop-cart")));
-			SearchContext shadowRoot1 = shopcart.getShadowRoot();
-
-			WebElement cartEmpty = shadowRoot1.findElement(By.cssSelector("div > div:nth-child(1) > p"));
-
-			return getText(cartEmpty, "Product Details is visible");
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return null;
+	public void removeCartItem() {
+		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
+		WebElement removeButton = (WebElement) js.executeScript("return document.querySelector(\"body > shop-app\")"
+				+ ".shadowRoot.querySelector(\"iron-pages > shop-cart\")"
+				+ ".shadowRoot.querySelector(\"div > div:nth-child(2) > div.list > shop-cart-item\")"
+				+ ".shadowRoot.querySelector(\"div > div.detail > paper-icon-button\")"
+				+ ".shadowRoot.querySelector(\"#icon\")");
+		click(removeButton, "Remove Item Button");
 	}
 
+	public String getEmptyCartMessage() {
+		WebElement shopCart = wait
+				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_CART_SELECTOR)));
+		SearchContext cartRoot = shopCart.getShadowRoot();
+		WebElement emptyMessage = cartRoot.findElement(By.cssSelector(EMPTY_CART_TEXT_SELECTOR));
+		return getText(emptyMessage, "Empty Cart Message");
+	}
 }
+
