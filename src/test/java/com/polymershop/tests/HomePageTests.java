@@ -3,6 +3,7 @@ package com.polymershop.tests;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.polymershop.enums.Category;
@@ -14,9 +15,9 @@ public class HomePageTests extends BaseTest {
 
 	public HomePage homePage;
 
+	@Parameters("browser")
 	@BeforeMethod
 	public void setUp() {
-		super.setUp();
 		homePage = new HomePage(driver);
 	}
 

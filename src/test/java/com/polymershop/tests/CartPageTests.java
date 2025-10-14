@@ -2,6 +2,7 @@ package com.polymershop.tests;
 
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
@@ -19,9 +20,10 @@ public class CartPageTests extends BaseTest {
 	public CartPage cartPage;
 	private SoftAssert softAssert;
 
+	@Parameters("browser")
 	@BeforeMethod
 	public void setUp() {
-		super.setUp();
+		
 		homePage = new HomePage(driver);
 		productListingPage = new ProductListingPage(driver);
 		productDetailsPage = new ProductDetailsPage(driver);

@@ -32,9 +32,9 @@ public class ProductDetailsPage extends BasePage {
 	}
 
 	public boolean isProductDetailsVisible() {
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
+
 		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
+
 		WebElement shopDetail = wait
 				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_DETAIL_SELECTOR)));
 		SearchContext detailRoot = shopDetail.getShadowRoot();
@@ -46,8 +46,7 @@ public class ProductDetailsPage extends BasePage {
 
 	public boolean IsImageVisible() {
 		try {
-			driver.manage().timeouts()
-					.implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
+
 			wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
 
 			Thread.sleep(1000);
@@ -66,7 +65,6 @@ public class ProductDetailsPage extends BasePage {
 
 	public String getProductDescription() {
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
 		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
 		WebElement shopDetail = wait
 				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_DETAIL_SELECTOR)));
@@ -81,8 +79,7 @@ public class ProductDetailsPage extends BasePage {
 	public double getProductPriceInDetailPage(int price) {
 
 		try {
-			driver.manage().timeouts()
-					.implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
+
 			wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
 
 			WebElement shopDetail = wait
@@ -104,7 +101,6 @@ public class ProductDetailsPage extends BasePage {
 
 	public String selectSize(String size) {
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
 		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
 		WebElement shopDetail = wait
 				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_DETAIL_SELECTOR)));
@@ -118,7 +114,6 @@ public class ProductDetailsPage extends BasePage {
 
 	public String selectQuantity(int quantity) {
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
 		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
 		WebElement shopDetail = wait
 				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_DETAIL_SELECTOR)));
@@ -134,7 +129,7 @@ public class ProductDetailsPage extends BasePage {
 	}
 
 	public void addToCart() {
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
+
 		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
 		WebElement shopDetail = wait
 				.until(driver -> getPolymerShopShadowRoot().findElement(By.cssSelector(SHOP_DETAIL_SELECTOR)));
@@ -146,7 +141,6 @@ public class ProductDetailsPage extends BasePage {
 
 	public void selectCartOrCheckout(String option) {
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
 		wait.until(driver -> js.executeScript("return document.readyState").equals("complete"));
 		String buttonSelector = option.equalsIgnoreCase("VIEW CART") ? "div:nth-child(3) > shop-button:nth-child(1)"
 				: "div:nth-child(3) > shop-button:nth-child(2)";

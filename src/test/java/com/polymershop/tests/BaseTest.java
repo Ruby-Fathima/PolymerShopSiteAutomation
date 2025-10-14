@@ -3,9 +3,10 @@ package com.polymershop.tests;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 
 import com.polymershop.managers.DriverManager;
 import com.polymershop.utils.ConfigReader;
@@ -23,25 +24,24 @@ public class BaseTest {
     @BeforeClass(alwaysRun = true)
     public void beforeClass() {
         LoggerUtil.info("Test Class Setup: " + this.getClass().getSimpleName());
-        driver = DriverManager.getDriver();
+       
     }
     
-
     @BeforeMethod(alwaysRun = true)
-    public void setUp() {
+    @Parameters({"browser"})
+    public void setUp(@Optional ("firefox")String browser) {
         try {
         	
-        	if (driver == null) {
-                driver = DriverManager.getDriver();
-                }
+        	 DriverManager.setDriver(browser);
+    		 
             startTime = System.currentTimeMillis();
             LoggerUtil.info("Setting up test.....");
-
-            
-            // Set timeouts
-            TestUtil.setTimeouts(driver);
             driver = DriverManager.getDriver();
-    		driver.get(ConfigReader.getUrl());
+            
+          //   Set timeouts
+            TestUtil.setTimeouts(driver);
+          
+     		driver.get(ConfigReader.getUrl());
     		driver.manage().window().maximize();
     		driver.manage().deleteAllCookies();
              
@@ -74,12 +74,12 @@ public class BaseTest {
         }
     }
     
-    @AfterTest(alwaysRun = true)
+    @AfterMethod(alwaysRun = true)
     public void tearDownClass() {
         try {
-            if (driver != null) {
-                driver.quit();
-                driver = null;
+        	if (driver == null) {
+    			DriverManager.quitDriver();
+    			LoggerUtil.info("Browser Closed");
             }
         } catch (Exception e) {
             LoggerUtil.error("Error closing browser: " + e.getMessage());
@@ -87,6 +87,8 @@ public class BaseTest {
             LoggerUtil.info("Test Class Cleanup: " + this.getClass().getSimpleName());
         }
     }
+    
+
 
     private void logTestResult(ITestResult result) {
         String testName = result.getName();

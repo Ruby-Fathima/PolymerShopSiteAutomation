@@ -1,13 +1,9 @@
 package com.polymershop.managers;
 
-import java.time.Duration;
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
-
-import com.polymershop.utils.ConfigReader;
 
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.edge.EdgeOptions;
@@ -16,15 +12,18 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class DriverManager {
 
-	public static WebDriver driver;
+	private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
 	private DriverManager() {
 	};
 
 	public static WebDriver getDriver() {
-		if (driver == null) {
-			String browser = ConfigReader.getBrowser();
-		
+		return driver.get();
+	}
+
+	public static WebDriver setDriver(String browser) {
+		if (driver.get() == null) {
+
 			switch (browser.toLowerCase()) {
 
 			case "chrome":
@@ -32,7 +31,7 @@ public class DriverManager {
 				ChromeOptions chromeOptions = new ChromeOptions();
 				chromeOptions.addArguments("--disable-notification");
 				chromeOptions.addArguments("--start-minimized");
-				driver = new ChromeDriver(chromeOptions);
+				driver.set(new ChromeDriver(chromeOptions));
 				break;
 
 			case "firefox":
@@ -42,7 +41,7 @@ public class DriverManager {
 				firefoxOptions.addArguments("--disable-notification");
 				firefoxOptions.addArguments("--disable-extensions");
 
-				driver = new FirefoxDriver(firefoxOptions);
+				driver.set(new FirefoxDriver(firefoxOptions));
 				break;
 
 			case "edge":
@@ -50,25 +49,22 @@ public class DriverManager {
 				EdgeOptions edgeOptions = new EdgeOptions();
 				edgeOptions.addArguments("--disable-notification");
 				edgeOptions.addArguments("--start-minimized");
-				driver = new EdgeDriver(edgeOptions);
+				driver.set(new EdgeDriver(edgeOptions));
 				break;
 
 			default:
 				throw new IllegalArgumentException("Unsupported browser: " + browser);
 			}
 
-			driver.manage().timeouts()
-					.implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getImplicitWait())));
-			driver.manage().window().maximize();
-			driver.manage().deleteAllCookies();
 		}
-		return driver;
+		return driver.get();
 	}
 
 	public static void quitDriver() {
-		if (driver != null) {
-			driver.quit();
-			driver = null;
+		if (driver.get() != null) {
+			driver.get().quit();
+			driver.remove();
+
 		}
 	}
 }

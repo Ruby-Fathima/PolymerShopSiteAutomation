@@ -3,6 +3,7 @@ package com.polymershop.tests;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.polymershop.data.TestDataProvider;
@@ -18,9 +19,10 @@ public class ProductDetailsPageTests extends BaseTest {
 	private ProductListingPage productListingPage;
 	private ProductDetailsPage productDetailsPage;
 
+	@Parameters("browser")
 	@BeforeMethod
 	public void setUp() {
-		super.setUp();
+		
 		homePage = new HomePage(driver);
 		productListingPage = new ProductListingPage(driver);
 		productDetailsPage = new ProductDetailsPage(driver);

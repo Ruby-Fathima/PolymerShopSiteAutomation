@@ -3,15 +3,15 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.polymershop.tests.CheckoutPageTests">
+      <class name="com.polymershop.tests.HomePageTests">
         <methods>
           <include name="beforeClass"/>
           <include name="setUp"/>
-          <include name="tearDown"/>
           <include name="tearDownClass"/>
-          <include name="verifyCheckoutProcess" invocation-numbers="0"/>
+          <include name="setUp"/>
+          <include name="testHomePageLoaded"/>
         </methods>
-      </class> <!-- com.polymershop.tests.CheckoutPageTests -->
+      </class> <!-- com.polymershop.tests.HomePageTests -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
