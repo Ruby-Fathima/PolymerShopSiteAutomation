@@ -33,9 +33,11 @@ PolymerShop-Automation/
 │   │   │   └── CheckoutPage.java
 │   │   ├── com/polymershop/utils/
 │   │   │   ├── ExcelReader.java
+│   │   │   ├── LoggerUtil.java
 │   │   │   └── ConfigReader.java
 │   │   ├── com/polymershop/managers/
 │   │   │   └── DriverManager.java
+│   │   │   └── ExtentManager.java
 │   │   └── com/polymershop/enums/
 │   │       └── Category.java
 │   │
@@ -53,6 +55,8 @@ PolymerShop-Automation/
 │       │    └── TestNGRunner.java
 │       └──com/polymershop/data/
 │           └── TestDataProvider.java
+│       └──com/polymershop/utils/
+│           └── TestUtil.java
 │
 ├── resources/
 │   ├── config.properties
@@ -61,19 +65,18 @@ PolymerShop-Automation/
 │
 └── reports/
 │   ├── PolymerShopReport.html/
+│   ├── logs
+│   │    ├── automation.logs
 │   ├── screenshots /
-│          ├──Failed
-│          ├──Skipped       
+│        ├──Failed
+│        ├──Skipped       
 └── test-output 
-       ├── index.html/
-       └── logs/
-
-
+│        └── index.html/           
+└──PolymerShopArchitecture.png (flowchart)
+       
 ```
-
 ## Core Components
 
-```
 | Module    | Description                                                |
 |-----------|------------------------------------------------------------|
 | Pages     | Contains all POM classes (HomePage CartPage, CheckoutPage) |
@@ -82,14 +85,13 @@ PolymerShop-Automation/
 | Data      | Test data providers for data-driven tests                  |
 | Test      | TestNG test classes covering different features            |
 | Listeners | Custom TestNG listeners for reporting and screenshots      |
-```
 ---
 
 ## Features
 ✅ **Page Object Model (POM)** — clean separation of test logic and UI actions  
 ✅ **TestNG Integration** — parallel execution, grouping, and reporting  
 ✅ **Data-Driven Testing** — Excel-based test inputs  
-✅ **Cross-Browser Testing** — Chrome and Firefox support  
+✅ **Cross-Browser Testing** — Chrome, Firefox and edge support  
 ✅ **Configuration Management** — centralized property file handling  
 ✅ **Failure Screenshots** — automatic capture on test failure  
 ✅ **HTML Reports** — generated after each test execution using Extent reports 
@@ -106,14 +108,45 @@ implicit.wait=10
 explicit.wait=20
 screenshot.path=output/screenshots/
 ```
-
 You can easily modify the browser or wait settings here before test execution.
 
 ---
-
-#Test Coverage (25+ Cases)
-
+### **testng.xml** to enable Parallel Execution
 ```
+<suite name="Polymer Shop Automation Suite" parallel="tests" thread-count="2">
+	<listeners>
+		<listener class-name="com.polymershop.listeners.TestListener" />
+	</listeners>
+
+	<test name="Firefox Tests">
+	<parameter name="browser" value="firefox" />
+		<classes>
+			<class name="com.polymershop.tests.HomePageTests" />
+			<class name="com.polymershop.tests.ProductListingPageTests" />
+			<class name="com.polymershop.tests.ProductDetailsPageTests" />
+			<class name="com.polymershop.tests.CartPageTests" />
+			<class name="com.polymershop.tests.CheckoutPageTests" />
+		</classes>
+	</test> 
+
+	<test name="Chrome Tests">
+		<parameter name="browser" value="chrome" />
+		<classes>
+			<class name="com.polymershop.tests.HomePageTests" />
+			<class name="com.polymershop.tests.ProductListingPageTests" />
+			<class name="com.polymershop.tests.ProductDetailsPageTests" />
+			<class name="com.polymershop.tests.CartPageTests" />
+			<class name="com.polymershop.tests.CheckoutPageTests" />
+
+		</classes>
+	</test> 
+
+</suite> 
+```
+Here Chrome and Firefox opening at the same time and running different tests in parallel.
+
+# Test Coverage (35+ Cases)
+
 | Module          | Sample Test Scenarios                                               |
 |-----------------|---------------------------------------------------------------------|
 | Home Page       | Verify homepage load, menu links, and product sections              |
@@ -122,7 +155,6 @@ You can easily modify the browser or wait settings here before test execution.
 | Shopping Cart   | Add/remove items, update quantity, check total                      |
 | Checkout        | Test form validation, payment, and order confirmation               |
 
-```
 ## Test Execution
 1. Run Test
 
@@ -143,11 +175,11 @@ You can also run specific test suites (Chrome, Firefox) or parameterize browsers
 - **Extent Reports (HTML)**: Detailed and visually rich HTML report with test status, screenshots, logs, and execution timeline.
 Generated under: `reports/PolymerShopReport.html`
 
-- **TestNG HTML Reports**: Basic test summary generated automatically under test-output/index.html.
+- **TestNG HTML Reports**: Basic test summary generated automatically under `test-output/index.html`.
 
 - **Screenshots**: Captured in `/report/screenshots/` for **failed** and **skipped** tests.
 
-- **Logs**: Execution details stored in /output/logs/.
+- **Logs**: Execution details stored in `/reports/logs/automation.logs`.
 
 #Browser Support
 -Firefox (default)
@@ -155,8 +187,6 @@ Generated under: `reports/PolymerShopReport.html`
 -Edge
 
 ##  Tech Stack
-
-```
 -------------------------------------------------------
 | Tool               |          Purpose               |
 |--------------------|--------------------------------|
@@ -166,8 +196,15 @@ Generated under: `reports/PolymerShopReport.html`
 | Apache POI         | Excel data handling            |
 | Maven              | Build & dependency management  |
 | TestNG HTML Reports| Test reporting                 |
--------------------------------------------------------
-```
+------------------------------------------------------
+---
+<h2>🧩 Framework Flowchart</h2>
+The diagram below illustrates the overall workflow of the Selenium + TestNG automation framework — from test initialization to report generation.  
+<p align="center">
+  <img src="PolymerShopArchitecture.png" alt="Framework Flowchart" width="1000" style="border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+</p>
+
+--- 
 ## Future Enhancements
 
 - Integrate Allure for advanced reporting  
