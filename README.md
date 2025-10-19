@@ -145,7 +145,7 @@ You can easily modify the browser or wait settings here before test execution.
 ```
 Here Chrome and Firefox opening at the same time and running different tests in parallel.
 
-# Test Coverage (35+ Cases)
+# Test Coverage (35+ Test Cases)
 
 | Module          | Sample Test Scenarios                                               |
 |-----------------|---------------------------------------------------------------------|
